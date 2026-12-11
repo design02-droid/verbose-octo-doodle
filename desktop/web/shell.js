@@ -138,7 +138,7 @@
   function aiStatus() {
     const ok = typeof sample !== "undefined" && !!sample, chip = $("aiChip");
     chip.className = "chip ai " + (ok ? "ok" : "off");
-    chip.querySelector("span").textContent = ok ? "Claude connected" : "Open in Claude to analyze";
+    chip.querySelector("span").textContent = ok ? "AI connected" : "Sign in with your Microsoft account";
   }
   [1200, 3000, 6000].forEach(t => setTimeout(() => { aiStatus(); syncSide(); if (current === "home") renderHome(); }, t));
 

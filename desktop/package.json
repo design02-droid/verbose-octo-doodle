@@ -1,0 +1,29 @@
+{
+  "name": "hansagreen-boq-analyzer",
+  "productName": "Hansagreen BOQ Analyzer",
+  "version": "1.0.0",
+  "description": "Hansagreen LED BOQ Analyzer – desktop app",
+  "author": "Hansagreen LED",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --publish never",
+    "test": "node test/run-e2e.js"
+  },
+  "dependencies": {
+    "@azure/msal-node": "^3.8.0",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "electron-updater": "^6.6.2",
+    "exceljs": "4.4.0",
+    "jszip": "3.10.1",
+    "pdfjs-dist": "3.11.174",
+    "ws": "^8.18.0",
+    "xlsx": "0.18.5"
+  },
+  "devDependencies": {
+    "electron": "^39.2.0",
+    "electron-builder": "^26.0.12"
+  }
+}

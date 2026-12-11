@@ -5,13 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hansagreen LED – BOQ ANALYZER</title>
 <title>Hansagreen LED – Proposed Product Sheet</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<link rel="stylesheet" href="fonts/plus-jakarta-sans/400.css">
+<link rel="stylesheet" href="fonts/plus-jakarta-sans/500.css">
+<link rel="stylesheet" href="fonts/plus-jakarta-sans/600.css">
+<link rel="stylesheet" href="fonts/plus-jakarta-sans/700.css">
+<link rel="stylesheet" href="fonts/plus-jakarta-sans/800.css">
+<link rel="stylesheet" href="fonts/ibm-plex-mono/500.css">
+<link rel="stylesheet" href="desktop/team.css">
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="vendor/exceljs.min.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/pdf.worker.min.js"></script>
 <style>
 :root{
   --navy:#1c3512; --lime:#93bc42; --ink:#18221a; --mute:#5d6b60; --line:#e1e7dc;
@@ -1023,9 +1028,9 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{background:color-mi
     <input type="file" id="restoreFile" accept=".html,.htm,.json" hidden>
     <div class="field" style="max-width:340px;margin-bottom:10px"><label for="projSearch">Search</label><input id="projSearch" placeholder="Project, customer or number"></div>
     <p class="status" id="status3" role="status"></p>
-    <p class="status" id="projNoDb" hidden>The shared project register is not connected in this view. Open the BOQ Analyzer from the link Manu shared (claude.ai/artifact/…), signed in to Claude with the invited email – a copy, a downloaded file or the installed app from another account has its own empty register.</p>
+    <p class="status" id="projNoDb" hidden>The shared project register is not connected. Sign in with your Microsoft account (company email) and make sure the company server can be reached – then reopen this page.</p>
     <p class="status" id="projSrc"></p>
-    <p class="status" id="projEmpty" hidden>No projects in this register yet. If Manu's projects should be here, this is a copy of the BOQ Analyzer, not the shared one – open the link Manu shared.</p>
+    <p class="status" id="projEmpty" hidden>No projects in this register yet. To move the projects from the old Claude version across, the master account opens Restore from backup and chooses the backup file.</p>
     <div class="tablewrap"><table class="projt"><thead><tr><th>No.</th><th>Project</th><th>Customer</th><th>Date</th><th>Lines</th><th>Status</th><th>Exit lights</th><th></th></tr></thead><tbody id="projBody"></tbody></table></div>
   </section>
   </main>
@@ -1122,6 +1127,7 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{background:color-mi
  {sn:"2",type_area:"TYPE-FL01\nSide Stream Filtration",requirement:"2 x 100W per pole, IP66, 4000K, CRI >70",qty:"40",unit:"Nos.",status:"Complied",product_type:"LED FLOOD LIGHT",model:"CIVIC F",model_no:"CVF-FLD-100W",power:"100W",efficacy:"136–146 lm/W",control:"On/Off",cct:"4000K",finish:"TBC",ip:"IP66",size:"L185 x W315 x H230 mm",extra:"Excluding pole and bracket",remarks:"13,600–14,600 lm per head. CRI & 60Hz to be confirmed."},
  {sn:"2A",type_area:"TYPE-P2\nSide Stream Filtration",requirement:"10 m HDG pole with 2-arm bracket",qty:"20",unit:"Nos.",status:"Excluded",product_type:"POLE",model:"Not in our product range",model_no:"—",remarks:"By others."},
  {sn:"3",type_area:"TYPE-A\nChemical Dosing Shed",requirement:"45W linear, IP66, surface mounted",qty:"10",unit:"Nos.",status:"Complied",product_type:"LED VANDAL PROOF LIGHT",model:"LUMIBROOK VP",model_no:"LBV-4F02-P60",power:"45W (customised)",efficacy:"110–120 lm/W",control:"On/Off",cct:"3000K / 4000K / 6500K (TBC)",finish:"TBC",ip:"IP66",size:"L1305 x W138 x H120 mm",extra:"",remarks:"Wattage customised to 45W (≈4,950–5,400 lm). Housing material to be confirmed."}]};</script>
+<script src="desktop/host.js"></script>
 <script src="engine.js?v=20261210-1600"></script>
 <script src="match.js?v=20261210-1600"></script>
 <script src="app.js?v=20261210-1600"></script>
@@ -1134,6 +1140,7 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{background:color-mi
 <script src="shell.js?v=20261210-1600"></script>
 <script src="run.js?v=20261210-1600"></script>
 <script src="issues.js?v=20261210-1600"></script>
+<script src="desktop/team.js"></script>
 <div id="hgBuild" style="position:fixed;right:8px;bottom:2px;font-size:10px;color:var(--mute);opacity:.7;z-index:5">Build 20261210-1600</div>
 </body>
 </html>

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+# local configs: may hold machine-specific values; never commit server secrets
+desktop/config.json
+server/server.config.json
+server/data/
+server/build/

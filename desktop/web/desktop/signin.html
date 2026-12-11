@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Hansagreen BOQ Analyzer – Sign in</title>
+<link rel="stylesheet" href="../fonts/plus-jakarta-sans/400.css"><link rel="stylesheet" href="../fonts/plus-jakarta-sans/700.css"><link rel="stylesheet" href="../fonts/plus-jakarta-sans/800.css">
+<style>
+html,body{height:100%;margin:0}
+body{font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;color:#1d2340;display:grid;place-items:center;
+  background:radial-gradient(1200px 600px at 15% 10%,#d9efc0 0,transparent 60%),radial-gradient(900px 600px at 90% 90%,#cfd2f3 0,transparent 60%),#eef1f8}
+.card{width:min(440px,90vw);background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);border:1px solid rgba(255,255,255,.8);border-radius:22px;box-shadow:0 2px 4px rgba(16,40,8,.06),0 30px 60px -20px rgba(16,40,8,.25);padding:36px 34px;text-align:center}
+img{width:72px;height:72px}
+h1{font:800 22px/1.2 "Plus Jakarta Sans";margin:14px 0 4px;color:#2B2868}
+p{margin:6px 0 0;color:#5b6180;font-size:14px}
+button{margin-top:22px;width:100%;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #8c8c8c;background:#fff;color:#5e5e5e;font:600 15px "Segoe UI",system-ui,sans-serif;padding:12px 16px;border-radius:6px;cursor:pointer}
+button:hover{background:#f6f6f6}button:disabled{opacity:.6;cursor:wait}
+.ms{width:21px;height:21px;display:grid;grid-template-columns:1fr 1fr;gap:1px}.ms i{display:block}
+.st{min-height:22px;margin-top:14px;font-size:13px;color:#5b6180}.st.err{color:#b42318}
+small{display:block;margin-top:18px;color:#7d829c;font-size:12px}
+</style></head>
+<body><div class="card">
+  <img src="icon.png" alt="">
+  <h1>Hansagreen BOQ Analyzer</h1>
+  <p id="lead">Sign in with your Microsoft account – your company email – to open the team's projects.</p>
+  <button id="go" type="button"><span class="ms"><i style="background:#f25022"></i><i style="background:#7fba00"></i><i style="background:#00a4ef"></i><i style="background:#ffb900"></i></span>Sign in with Microsoft</button>
+  <div class="st" id="st" role="status"></div>
+  <small id="ver"></small>
+</div>
+<script src="signin.js"></script>
+</body></html>

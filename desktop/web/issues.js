@@ -89,7 +89,7 @@
     iStatus(ok ? "Summary copied – paste it to Claude in the BOQ ANALYZER project to get the rules fixed." : "Copy was blocked – use Download report.", !ok);
   };
   $("iXlsx").onclick = async () => {
-    if (typeof downloads === "undefined" || !downloads) return iStatus("Downloads need the page opened inside Claude.", true);
+    if (typeof downloads === "undefined" || !downloads) return iStatus("Downloads need you to sign in with your Microsoft account.", true);
     try {
       const X = window.ExcelJS, wb = new X.Workbook();
       const head = (ws, h, w) => { ws.addRow(h).eachCell(c => { c.font = { bold: true, color: { argb: "FFFFFFFF" }, name: "Arial", size: 10 }; c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF357A1C" } }; }); w.forEach((x, i) => ws.getColumn(i + 1).width = x); };

@@ -76,9 +76,9 @@ function setStatus(t, err) { $("status").textContent = t; $("status").className 
 function addMsg(kind, text) { if (kind !== "me") setStatus(text, kind === "sys"); return { remove() {} }; }
 function errText(e) { return errText0(e) + (e?.code && e.code !== "cancelled" ? ` [${e.code}]` : ""); }
 function errText0(e) {
-  return ({ not_granted: "Claude access was not allowed for this page – reload the page, press Proceed again and tap Allow when Claude asks.", rate_limited: "Your Claude usage limit is reached or Claude is busy (each person uses their own Claude plan). Try again in a few minutes.",
+  return ({ not_granted: "The AI could not be used – sign in with your Microsoft account again.", rate_limited: "The AI is busy or the team's monthly AI limit is reached. Try again in a few minutes, or ask the master account.",
     invalid_json: "Claude's answer could not be read.", prompt_too_large: "This part is too large for one pass.", image_rejected: "An image could not be read.",
-    session_expired: "Please sign in to Claude again.", refused: "Claude declined this request.", cancelled: "Stopped." })[e?.code] || "Something went wrong talking to Claude.";
+    session_expired: "Please sign in with your Microsoft account again.", refused: "Claude declined this request.", cancelled: "Stopped." })[e?.code] || "Something went wrong talking to Claude.";
 }
 async function askJSON(prompt, opts = {}) {
   const o = { signal: ctl?.signal, modelTier: opts.tier || "default", cache: false };
@@ -248,7 +248,7 @@ function checkReady(keepErr) {
   const hasBoq = docs.some(d => d.kind !== "skip");
   $("analyze").disabled = !sample || !hasBoq || docs.some(d => d.info === "Reading…");
   if ($("status").classList.contains("err") && keepErr) return;          // keep the error from the last run visible
-  setStatus(!docs.length ? "" : !hasBoq ? "Add a readable BOQ, schedule, legend or drawing." : !sample ? "Claude cannot run in this view. If the link is shared as Public, Claude is switched off for everyone – the owner should open Share and change it to the organisation or named people, then reload." : "Ready. Press Consolidate fixtures.");
+  setStatus(!docs.length ? "" : !hasBoq ? "Add a readable BOQ, schedule, legend or drawing." : !sample ? "The AI is not available – sign in with your Microsoft account and check that the company server can be reached." : "Ready. Press Consolidate fixtures.");
 }
 
 /* ---------------- pipeline ---------------- */
@@ -790,7 +790,7 @@ let saveDirty = false, saveRetry = null;
 function setSave(st, t) { const c = $("saveChip"); if (!c) return; c.hidden = false; c.className = "savechip " + st; c.textContent = t; }
 async function saveProject(isNew) {
   if (!result || isExample) return;
-  if (!db) { saveDraft(); setSave("err", "Saved on this computer only – open the link signed in to Claude to save for the team"); return; }
+  if (!db) { saveDraft(); setSave("err", "Saved on this computer only – sign in with your Microsoft account (and connect to the company server) to save for the team"); return; }
   setSave("busy", "Saving…");
   try {
     if (isNew || !projectNo) { projectNo = await nextNo(); }
@@ -921,7 +921,7 @@ $("backupBtn").onclick = async () => {
 $("restoreBtn").onclick = () => $("restoreFile").click();
 $("restoreFile").onchange = async e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
-  if (!db) { setStatus3("Restore needs the project register (open the page inside Claude).", true); return; }
+  if (!db) { setStatus3("Restore needs the project register (sign in with your Microsoft account and connect to the company server).", true); return; }
   try {
     const txt = await f.text();
     const m = txt.match(/<script type="application\/json" id="hg-backup-data">([\s\S]*?)<\/script>/);
@@ -1439,7 +1439,7 @@ function wireDetail() {
 
 /* ---------------- datasheet library ---------------- */
 async function addDatasheets(list) {
-  if (!sample) { setDs("Claude is not available in this view.", true); return; }
+  if (!sample) { setDs("The AI is not available – sign in with your Microsoft account.", true); return; }
   for (const f of list) {
     setDs(`Reading ${f.name}…`);
     try {
@@ -1821,7 +1821,7 @@ function confirmNew() { const b = $("newBtn"); if (b.dataset.armed) return true;
     setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 4000);
   }, fallback: true };
   startRegister();
-  if (!sample) setStatus("Claude cannot run in this view. If the link is shared as Public, Claude is switched off for everyone – the owner should open Share and change it to the organisation or named people, then reload.");
+  if (!sample) setStatus("The AI is not available – sign in with your Microsoft account and check that the company server can be reached.");
   $("download").hidden = !downloads; $("downloadPage").hidden = !downloads; $("fixXlsx").hidden = !downloads; $("repBtn").hidden = !downloads;
   checkReady();
 })();

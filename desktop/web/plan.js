@@ -206,7 +206,7 @@ Reply with only JSON: {"marks":[{"tag":"S1","pts":[[0.12,0.40]]}]}`, { images: [
   }
 
   async function run() {
-    if (busy) return; if (typeof sample === "undefined" || !sample) { st("Open this page inside Claude to count plans.", true); return; }
+    if (busy) return; if (typeof sample === "undefined" || !sample) { st("Sign in with your Microsoft account to count plans.", true); return; }
     busy = true; $("plRun").disabled = true; t0 = Date.now(); window.HGrun && HGrun.start("Counting the plan");
     window.__plPrevNo = plan && plan.no && plan.files && plan.files.join("|") === files.map(f => f.name).join("|") ? plan.no : null;     // same plan re-counted keeps its number
     try {

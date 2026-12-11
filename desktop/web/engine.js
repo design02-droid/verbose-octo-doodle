@@ -2,8 +2,8 @@
 /* option / accessory rows (1a, 1b, 7b profile, 7c driver – Manu, 27 Nov 2026): an empty one is left out of every download */
 window.HGlive = it => !(it && it.sub && !it.model);
 window.HGisMaster = async function (u) {
-  try { u = u || await window.claude?.use("user"); if (!(u && u.isOwner && u.isOwner())) return false;
-    const me = u.me && await u.me(); return /manu/i.test((me && me.name) || ""); } catch (e) { return false; }
+  /* desktop app: master is decided by email (masterEmails in the server config), and the server enforces it on every write */
+  try { u = u || await window.claude?.use("user"); return !!(u && u.isMaster && await u.isMaster()); } catch (e) { return false; }
 };
 /* Hansagreen BOQ Analyzer – pure logic (no DOM). Shared by the page and the offline tests. */
 (function (root) {
