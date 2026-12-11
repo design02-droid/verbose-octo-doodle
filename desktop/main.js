@@ -28,6 +28,7 @@ const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'
 
 protocol.registerSchemesAsPrivileged([{ scheme: "app", privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true } }]);
 app.setAppUserModelId(APP_ID);
+if (!app.isPackaged && process.env.HG_USERDATA) app.setPath("userData", process.env.HG_USERDATA);     // testing: a separate profile per test window
 app.commandLine.appendSwitch("disable-component-update");     // no background calls to Google update servers
 if (!app.requestSingleInstanceLock() && !process.env.HG_MULTI) { app.quit(); }
 
