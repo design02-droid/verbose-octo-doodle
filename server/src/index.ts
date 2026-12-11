@@ -41,12 +41,18 @@ app.get("/", async (req, reply) => reply.type("text/html").send(`<!DOCTYPE html>
 <p><a href="/download" style="display:inline-block;background:#2B2868;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none">Download for Windows</a></p>
 <p style="color:#666">Sign in with your company Microsoft account when the app opens.</p></body></html>`));
 function sendFile(reply: FastifyReply, file: string, type: string, name?: string) {
-  if (!file.startsWith(cfg.updatesDir) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return reply.code(404).send({ code: "not_found", message: "Not published yet" });
+  if (!file.startsWith(cfg.updatesDir + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return reply.code(404).send({ code: "not_found", message: "Not published yet" });
   reply.header("Content-Length", fs.statSync(file).size).type(type);
   if (name) reply.header("Content-Disposition", `attachment; filename="${name}"`);
   return reply.send(fs.createReadStream(file));
 }
-app.get("/download", async (req, reply) => sendFile(reply, path.join(cfg.updatesDir, cfg.installerName), "application/octet-stream", cfg.installerName));
+/* the installer named in latest.yml (electron-builder output, e.g. Hansagreen-BOQ-Analyzer-Setup-1.2.0.exe), handed out as "Hansagreen BOQ Analyzer Setup.exe" */
+function currentInstaller() {
+  try { const y = fs.readFileSync(path.join(cfg.updatesDir, "latest.yml"), "utf8"); const m = y.match(/^path:\s*['"]?(.+?)['"]?\s*$/m);
+    if (m) { const f = path.normalize(path.join(cfg.updatesDir, m[1])); if (fs.existsSync(f)) return f; } } catch {}
+  return path.join(cfg.updatesDir, cfg.installerName);
+}
+app.get("/download", async (req, reply) => sendFile(reply, currentInstaller(), "application/octet-stream", cfg.installerName));
 app.get("/updates/*", async (req: any, reply) => {
   const f = path.normalize(path.join(cfg.updatesDir, decodeURIComponent(req.params["*"])));
   return sendFile(reply, f, /\.ya?ml$/.test(f) ? "text/yaml" : "application/octet-stream");

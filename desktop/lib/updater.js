@@ -3,9 +3,12 @@ const { app, dialog } = require("electron");
 let autoUpdater = null, started = false;
 
 function start(cfg, win) {
-  if (started || !app.isPackaged || !cfg || !cfg.serverUrl) return;      // only the installed app updates itself
+  const test = !app.isPackaged && process.env.HG_TEST_UPDATES === "1";   // test run only: drives the Windows updater against a test server
+  if (started || (!app.isPackaged && !test) || !cfg || !cfg.serverUrl) return;      // only the installed app updates itself
   started = true;
-  ({ autoUpdater } = require("electron-updater"));
+  if (test) { const { NsisUpdater } = require("electron-updater"); autoUpdater = new NsisUpdater(); autoUpdater.forceDevUpdateConfig = true;
+    if (process.env.HG_TEST_UPDATE_CONFIG) autoUpdater.updateConfigPath = process.env.HG_TEST_UPDATE_CONFIG; global.__hgUpdater = autoUpdater; }
+  else ({ autoUpdater } = require("electron-updater"));
   autoUpdater.setFeedURL({ provider: "generic", url: cfg.serverUrl + "/updates/" });
   autoUpdater.autoDownload = true;
   autoUpdater.autoInstallOnAppQuit = true;
@@ -20,7 +23,7 @@ function start(cfg, win) {
   });
   autoUpdater.on("error", e => console.warn("update check failed:", e && e.message));
   const check = () => autoUpdater.checkForUpdates().catch(() => {});
-  setTimeout(check, 10000);
+  setTimeout(check, test ? 1000 : 10000);
   setInterval(check, 2 * 3600 * 1000);
 }
 async function restart(win) {

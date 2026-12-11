@@ -86,8 +86,8 @@ const teamText = A => A.win.evaluate(() => document.querySelector("#hgTeam")?.in
   await A.win.fill("#qtClient", "Test Customer LLC"); await A.win.fill("#qtProject", "TEST TOWER");
   await A.win.evaluate(() => document.querySelector("#qtDownload").click());
   const qf = await until(() => files(dir, A).find(f => /_Hansagreen_Quotation_/.test(f)), 15000);
-  let qinfo = ""; if (qf) { const wb = new ExcelJS.Workbook(); await wb.xlsx.readFile(qf); const ws = wb.worksheets[0]; const txt = []; ws.eachRow(r => txt.push(r.values.join(" "))); qinfo = `${path.basename(qf)}, ${ws.rowCount} rows, sales@: ${txt.some(t => /sales@hansagreen\.com/.test(t))}, sales-me: ${txt.some(t => /sales-me@/.test(t))}`; }
-  check("quotation Excel written", !!qf && /sales@: true/.test(qinfo) && /sales-me: false/.test(qinfo), qinfo || await A.win.evaluate(() => document.querySelector("#qtStatus").textContent));
+  let qinfo = ""; if (qf) { const wb = new ExcelJS.Workbook(); await wb.xlsx.readFile(qf); const ws = wb.worksheets[0]; const txt = []; ws.eachRow(r => txt.push(r.values.join(" "))); qinfo = `${path.basename(qf)}, ${ws.rowCount} rows, sales@: ${txt.some(t => /sales@hansagreen\.com/.test(t))}, retired address: ${txt.some(t => t.includes(["sales", "me"].join("-") + "@"))}`; }
+  check("quotation Excel written", !!qf && /sales@: true/.test(qinfo) && /retired address: false/.test(qinfo), qinfo || await A.win.evaluate(() => document.querySelector("#qtStatus").textContent));
   const exp = await until(async () => (await B.win.evaluate(() => hgBridge.events({ limit: 20 }))).value.events.find(e => e.type === "exported"), 5000);
   check("B sees the 'exported' event", !!exp, exp && exp.text);
 

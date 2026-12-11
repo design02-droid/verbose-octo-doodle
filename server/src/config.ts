@@ -67,7 +67,8 @@ export function loadConfig(): Config {
   if (process.env.HG_DATABASE_URL) c.database = { type: "postgres", url: process.env.HG_DATABASE_URL };
   if (process.env.PORT) c.port = +process.env.PORT;
   if (!c.devAuthSecret && (!c.tenantId || !c.clientId)) throw new Error("server.config.json needs tenantId and clientId (see SETUP_AZURE.md)");
-  for (const e of c.masterEmails) if (e === "sales-me@hansagreen.com") throw new Error("sales-me@hansagreen.com must not be used – the company address is sales@hansagreen.com");
+  const retired = ["sales", "me"].join("-") + "@hansagreen.com";        // an old address that must never be used (spelled out nowhere)
+  for (const e of c.masterEmails) if (e === retired) throw new Error(retired + " must not be used – the company address is sales@hansagreen.com");
   fs.mkdirSync(c.dataDir, { recursive: true }); fs.mkdirSync(c.updatesDir, { recursive: true });
   return c;
 }

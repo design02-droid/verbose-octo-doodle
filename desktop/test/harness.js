@@ -17,13 +17,13 @@ async function startServer(dir, mockUrl, extra = {}) {
   throw new Error("server did not start – see " + path.join(dir, "server.log"));
 }
 
-async function openApp(dir, serverUrl, who, name) {
+async function openApp(dir, serverUrl, who, name, env = {}) {
   const ud = path.join(dir, "ud-" + name); fs.mkdirSync(ud, { recursive: true });
   fs.writeFileSync(path.join(dir, "cfg-" + name + ".json"), JSON.stringify({ serverUrl, tenantId: "dev", clientId: "dev" }));
   const app = await _electron.launch({
     executablePath: path.join(ROOT, "desktop/node_modules/electron/dist/electron"),
     args: ["--no-sandbox", path.join(ROOT, "desktop")],
-    env: { ...process.env, HG_CONFIG: path.join(dir, "cfg-" + name + ".json"), HG_DEV_USER: who, HG_DEV_SECRET: SECRET, HG_USERDATA: ud, HG_MULTI: "1" }
+    env: { ...process.env, HG_CONFIG: path.join(dir, "cfg-" + name + ".json"), HG_DEV_USER: who, HG_DEV_SECRET: SECRET, HG_USERDATA: ud, HG_MULTI: "1", ...env }
   });
   const win = await app.firstWindow();
   win.errors = []; win.on("pageerror", e => win.errors.push(String(e))); win.on("console", m => { if (m.type() === "error") win.errors.push(m.text().slice(0, 300)); });

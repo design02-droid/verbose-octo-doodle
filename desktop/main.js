@@ -157,6 +157,7 @@ function registerIpc() {
 /* ---------------- startup ---------------- */
 app.on("second-instance", () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
 app.whenReady().then(async () => {
+  if (process.platform === "linux") { try { require("electron").session.defaultSession.setSpellCheckerEnabled(false); } catch (e) {} }   // no dictionary downloads from Google
   cfg = loadConfig();
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     { label: "File", submenu: [{ role: "reload", label: "Reload" }, { type: "separator" }, { role: "quit", label: "Exit" }] },

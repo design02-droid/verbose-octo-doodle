@@ -2,14 +2,14 @@
   "name": "hansagreen-boq-analyzer",
   "productName": "Hansagreen BOQ Analyzer",
   "version": "1.0.0",
-  "description": "Hansagreen LED BOQ Analyzer – desktop app",
+  "description": "Hansagreen LED BOQ Analyzer \u2013 desktop app",
   "author": "Hansagreen LED",
   "main": "main.js",
   "private": true,
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis --publish never",
-    "test": "node test/run-e2e.js"
+    "dist": "electron-builder --win nsis --x64 --publish never",
+    "test": "node test/team-check.js"
   },
   "dependencies": {
     "@azure/msal-node": "^3.8.0",
@@ -25,5 +25,63 @@
   "devDependencies": {
     "electron": "^39.2.0",
     "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.hansagreen.boqanalyzer",
+    "productName": "Hansagreen BOQ Analyzer",
+    "copyright": "Hansa Green Trading LLC",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**",
+      "web/**",
+      "build/icon.ico",
+      "build/icon.png",
+      "package.json",
+      "!test/**",
+      "!dist/**",
+      "!config*.json"
+    ],
+    "extraResources": [
+      {
+        "from": "config.json",
+        "to": "config.json"
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "executableName": "Hansagreen BOQ Analyzer"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Hansagreen-BOQ-Analyzer-Setup-${version}.${ext}",
+      "shortcutName": "Hansagreen BOQ Analyzer",
+      "uninstallDisplayName": "Hansagreen BOQ Analyzer",
+      "createStartMenuShortcut": true,
+      "createDesktopShortcut": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://boq.hansagreen.local:8443/updates/"
+      }
+    ]
   }
 }
