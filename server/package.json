@@ -1,0 +1,35 @@
+{
+  "name": "hansagreen-boq-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Company server for the Hansagreen BOQ Analyzer: shared data, presence, activity feed, AI proxy, installer and updates",
+  "type": "module",
+  "main": "build/index.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "node build/index.js",
+    "dev": "tsx src/index.ts",
+    "seed": "node scripts/seed.js",
+    "service:install": "node scripts/install-service.cjs install",
+    "service:uninstall": "node scripts/install-service.cjs uninstall",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "fastify": "^5.6.0",
+    "jose": "^6.1.0",
+    "ws": "^8.18.0"
+  },
+  "optionalDependencies": {
+    "pg": "^8.16.0",
+    "node-windows": "^1.0.0-beta.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/pg": "^8.15.0",
+    "@types/ws": "^8.18.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}
