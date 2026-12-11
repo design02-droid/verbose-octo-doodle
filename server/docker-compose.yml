@@ -1,4 +1,4 @@
-# Optional: server + PostgreSQL. Put server.config.json (with "dataDir": "/app/data") in ./data first.
+# Optional: server + PostgreSQL. Put server.config.json (with "dataDir": "/app/data") in ./data first, then: chown -R 1000:1000 ./data
 # The key is read from the host's environment or an .env file next to this file (never commit it).
 services:
   boq:
