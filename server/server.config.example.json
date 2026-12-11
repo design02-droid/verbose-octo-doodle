@@ -1,0 +1,24 @@
+{
+  "port": 8443,
+  "host": "0.0.0.0",
+  "publicUrl": "https://boq.hansagreen.local:8443",
+  "tls": { "pfxFile": "C:/HansagreenBOQ/certs/boq.pfx", "passphrase": "" },
+
+  "tenantId": "00000000-0000-0000-0000-000000000000",
+  "clientId": "00000000-0000-0000-0000-000000000000",
+  "allowedEmailDomains": ["hansagreen.com"],
+  "masterEmails": ["manu@hansagreen.com"],
+  "teamCanAddRules": false,
+
+  "database": { "type": "sqlite", "file": "boq.sqlite" },
+  "dataDir": "data",
+  "eventsKeepDays": 90,
+
+  "anthropic": {
+    "models": { "default": "claude-sonnet-5-5", "high": "claude-opus-5-5" },
+    "maxTokens": 16000,
+    "fallbacks": true,
+    "monthlyLimitUsd": 0,
+    "perUserMonthlyLimitUsd": 0
+  }
+}

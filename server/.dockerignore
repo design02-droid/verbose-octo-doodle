@@ -1,0 +1,7 @@
+node_modules
+build
+data
+pgdata
+*.log
+server.config.json
+.env

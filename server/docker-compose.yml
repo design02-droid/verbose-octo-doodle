@@ -1,0 +1,17 @@
+# Optional: server + PostgreSQL. Put server.config.json (with "dataDir": "/app/data") in ./data first.
+# The key is read from the host's environment or an .env file next to this file (never commit it).
+services:
+  boq:
+    build: .
+    restart: unless-stopped
+    ports: ["8443:8443"]
+    volumes: ["./data:/app/data"]
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      HG_DATABASE_URL: postgres://boq:${PG_PASSWORD}@db:5432/boq
+    depends_on: [db]
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment: { POSTGRES_USER: boq, POSTGRES_PASSWORD: "${PG_PASSWORD}", POSTGRES_DB: boq }
+    volumes: ["./pgdata:/var/lib/postgresql/data"]

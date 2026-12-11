@@ -13,7 +13,7 @@
     "seed": "node scripts/seed.js",
     "service:install": "node scripts/install-service.cjs install",
     "service:uninstall": "node scripts/install-service.cjs uninstall",
-    "test": "node --test test/"
+    "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",

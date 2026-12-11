@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T05:07:22.583Z",
+ "at": "2026-12-11T05:09:50.513Z",
  "results": [
   [
    "A sees B online",
@@ -114,7 +114,7 @@
   [
    "master publishes gallery.json",
    true,
-   "{\"file\":\"gallery.json\",\"version\":2,\"sha256\":\"fbc9c9f6e4394c6a221fd7a6bfda639491b3679a3b55a278fcfb5d09939366ed\",\"size\":1858244,\"updated\":\"2026-12-11T05:07:18.337Z\",\"updatedBy\":\"dev-c1c801de5b09465e36645e87\",\"updatedByName\":\"Manu Master\"}"
+   "{\"file\":\"gallery.json\",\"version\":2,\"sha256\":\"fbc9c9f6e4394c6a221fd7a6bfda639491b3679a3b55a278fcfb5d09939366ed\",\"size\":1858244,\"updated\":\"2026-12-11T05:09:45.940Z\",\"updatedBy\":\"dev-c1c801de5b09465e36645e87\",\"updatedByName\":\"Manu Master\"}"
   ],
   [
    "B: 'Master data updated' banner",
@@ -139,7 +139,7 @@
   [
    "admin: master-data versions",
    true,
-   "data.json v1 11 Dec, 05:06 Initial copy 520 KB Publish new data.json gallery.json v2 11 Dec, 05:07 Manu Master 1.8 MB Publish new gallery.json quotes.json v1 11 Dec, 05:06 Initial copy 794 KB Publish new quotes.json webspec.json v1 11 Dec, 05:06 Initial copy 6 KB Publish new webspec.json"
+   "data.json v1 11 Dec, 05:09 Initial copy 520 KB Publish new data.json gallery.json v2 11 Dec, 05:09 Manu Master 1.8 MB Publish new gallery.json quotes.json v1 11 Dec, 05:09 Initial copy 794 KB Publish new quotes.json webspec.json v1 11 Dec, 05:09 Initial copy 6 KB Publish new webspec.json"
   ],
   [
    "B: admin hidden and refused",

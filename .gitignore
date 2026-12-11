@@ -6,3 +6,6 @@ desktop/config.json
 server/server.config.json
 server/data/
 server/build/
+server/seed/
+server/pgdata/
+.env

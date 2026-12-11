@@ -122,7 +122,7 @@ const teamText = A => A.win.evaluate(() => document.querySelector("#hgTeam")?.in
   const bk = await until(() => files(dir, A).find(f => /BOQ_Analyzer_backup_.*\.html$/.test(f)), 8000);
   check("backup file saved", !!bk, bk ? path.basename(bk) : await A.win.evaluate(() => document.querySelector("#status3").textContent));
   if (!bk) throw new Error("no backup file – cannot test restore");
-  const dir2 = fs.mkdtempSync(path.join(os.tmpdir(), "hgrestore-")); const s2 = await startServer(dir2, mock.url);
+  const dir2 = fs.mkdtempSync(path.join(os.tmpdir(), "hgrestore-")); const s2 = await startServer(dir2, mock.url, { env: { HG_DATABASE_URL: process.env.HG_DATABASE_URL2 || "" } });   // its own, empty database
   const C = await openApp(dir2, s2.url, "Manu Master <manu@hansagreen.com>", "c"); C.win.on("dialog", d => d.accept());
   await C.win.evaluate(() => { location.hash = "#projects"; }); await wait(500);
   const before = await C.win.evaluate(() => projects.length);
