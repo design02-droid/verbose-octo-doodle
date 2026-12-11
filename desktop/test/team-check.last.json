@@ -1,0 +1,180 @@
+{
+ "at": "2026-12-11T04:57:20.163Z",
+ "results": [
+  [
+   "A sees B online",
+   true,
+   "Team\n2 online\nDinesh Team\nonline\nManu Master (you)\nonline"
+  ],
+  [
+   "B sees A online",
+   true,
+   ""
+  ],
+  [
+   "B sees A consolidating (activity)",
+   true,
+   "Team 2 online Dinesh Team (you) online Manu Master BOQ Analyzer"
+  ],
+  [
+   "consolidated fixture list",
+   true,
+   "L1:luminaire, L2:luminaire, L3:luminaire, EM1:emergency, :exit"
+  ],
+  [
+   "proposal made",
+   true,
+   "Proposal ready: 6 lines – 5 Complied, 1 To Confirm."
+  ],
+  [
+   "project saved with a number",
+   true,
+   "Project #1"
+  ],
+  [
+   "proposal lines (incl. strip profile + driver rows)",
+   true,
+   "1|CORILLO DC|CDL-DC-12  2|SUPREMO ECO|LPL-6060-36  3a|STRIPOSE|HGST-120-96-20  3b|ALUMINIUM ANGULAR PROFILE 16X16 MM|ALUMINIUM ANGULAR PROFILE 16X16 MM  3c|MEANWELL XLG-150W-24A (24V DC)|MEANWELL XLG-150W-24A (24V DC)  4|CORILLO DC|CDL-DC-12"
+  ],
+  [
+   "B: project_created event",
+   true,
+   "Manu Master saved new project #1 TEST TOWER"
+  ],
+  [
+   "B: bell unread count",
+   true,
+   1
+  ],
+  [
+   "B: Windows toast",
+   true,
+   "New project – Manu Master saved new project #1 TEST TOWER"
+  ],
+  [
+   "A: no toast for own save",
+   true,
+   "[]"
+  ],
+  [
+   "feed has consolidated + proposal + project_created",
+   true,
+   "proposal,project_created,consolidated,signin,signin"
+  ],
+  [
+   "B: clicking the notification opens the project",
+   true,
+   "B on #1"
+  ],
+  [
+   "A: banner 'Dinesh is also editing'",
+   true,
+   "Dinesh is also editing this project. Lines they are working on are locked for you; every save keeps the other version as a backup copy."
+  ],
+  [
+   "B: banner 'Manu is also editing'",
+   true,
+   "Manu is also editing this project. Lines they are working on are locked for you; every save keeps the other version as a backup copy."
+  ],
+  [
+   "A: toast 'Dinesh opened Project #… you are editing'",
+   true,
+   "Dinesh Team opened Project #1 that you are editing"
+  ],
+  [
+   "B sees A's activity with the project",
+   true,
+   "Team 2 online Dinesh Team (you) Project #1 TEST TOWER – reviewing Manu Master Project #1 TEST TOWER – reviewing"
+  ],
+  [
+   "B: line locked while A edits it",
+   true,
+   "{\"msg\":\"🔒 Manu is editing this line\",\"disabled\":6}"
+  ],
+  [
+   "quotation Excel written",
+   true,
+   "1-TEST_TOWER_Hansagreen_Quotation_trading.xlsx, 75 rows, sales@: true, sales-me: false"
+  ],
+  [
+   "B sees the 'exported' event",
+   true,
+   "exported quotation (TEST_TOWER_Hansagreen_Quotation_trading.xlsx)"
+  ],
+  [
+   "non-master cannot publish master data",
+   true,
+   "{\"code\":\"permission_denied\",\"message\":\"Only the master account can change this.\"}"
+  ],
+  [
+   "non-master cannot change rules",
+   true,
+   "permission_denied"
+  ],
+  [
+   "master publishes gallery.json",
+   true,
+   "{\"file\":\"gallery.json\",\"version\":2,\"sha256\":\"fbc9c9f6e4394c6a221fd7a6bfda639491b3679a3b55a278fcfb5d09939366ed\",\"size\":1858244,\"updated\":\"2026-12-11T04:57:15.628Z\",\"updatedBy\":\"dev-c1c801de5b09465e36645e87\",\"updatedByName\":\"Manu Master\"}"
+  ],
+  [
+   "B: 'Master data updated' banner",
+   true,
+   "Master data updated by Manu Master (gallery.json). Reload to use the new version – your work is saved first.\nReload now\nLater"
+  ],
+  [
+   "master_changed event",
+   true,
+   "published a new gallery.json (v2)"
+  ],
+  [
+   "B downloaded the new gallery.json",
+   true,
+   ""
+  ],
+  [
+   "admin: users, online, AI usage, projects",
+   true,
+   " Dinesh Team dinesh@hansagreen.com Team online now 0 0 / 0 $0.00 0 Manu Master manu@hansagreen.com ★ Master online now 4 4,000 / 2,000 $0.03 1"
+  ],
+  [
+   "admin: master-data versions",
+   true,
+   "data.json v1 11 Dec, 04:56 Initial copy 520 KB Publish new data.json gallery.json v2 11 Dec, 04:57 Manu Master 1.8 MB Publish new gallery.json quotes.json v1 11 Dec, 04:56 Initial copy 794 KB Publish new quotes.json webspec.json v1 11 Dec, 04:56 Initial copy 6 KB Publish new webspec.json"
+  ],
+  [
+   "B: admin hidden and refused",
+   true,
+   "[true,\"permission_denied\"]"
+  ],
+  [
+   "backup file saved",
+   true,
+   "2-BOQ_Analyzer_backup_2026-12-11.html"
+  ],
+  [
+   "restore into a fresh server",
+   true,
+   "Restore done: 1 project(s) added, 0 already in the register. → #1 TEST TOWER"
+  ],
+  [
+   "restored project opens with the same lines",
+   true,
+   "1|CORILLO DC  2|SUPREMO ECO  3a|STRIPOSE  3b|ALUMINIUM ANGULAR PROFILE 16X16 MM  3c|MEANWELL XLG-150W-24A (24V DC)  4|CORILLO DC"
+  ],
+  [
+   "no page errors (a)",
+   true,
+   ""
+  ],
+  [
+   "no page errors (b)",
+   true,
+   ""
+  ],
+  [
+   "no page errors (c)",
+   true,
+   ""
+  ]
+ ]
+}

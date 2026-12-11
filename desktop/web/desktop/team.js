@@ -214,9 +214,13 @@
 
   /* ================= events I report (the server adds who and when) ================= */
   const post = ev => B.postEvent({ projectNo: myProjectNo(), projectName: (($("project") || {}).value || "").trim(), ...ev }).catch(() => {});
-  function watchText(id, fn) { const el = $(id); if (!el) return; let prev = el.textContent; new MutationObserver(() => { const t = el.textContent; if (t !== prev) { prev = t; fn(t); } }).observe(el, { childList: true, characterData: true, subtree: true }); }
-  watchText("status", t => { const m = t.match(/^Consolidated (\d+) fixture types/); if (m) post({ type: "consolidated", text: `consolidated a BOQ – ${m[1]} fixture types`, projectNo: null }); });
-  watchText("status2", t => { const m = t.match(/^Proposal ready: (\d+) lines/); if (m) setTimeout(() => post({ type: "proposal", text: `made a proposal – ${m[1]} lines` }), 300); });
+  /* every text the line showed, including one replaced in the same tick (app.js sets "Consolidated …" and then "Ready." right after) */
+  function watchText(id, fn) { const el = $(id); if (!el) return; new MutationObserver(recs => { const seen = new Set();
+    recs.forEach(r => { if (r.type === "characterData") seen.add(r.oldValue || ""); r.removedNodes.forEach(n => seen.add(n.textContent || "")); r.addedNodes.forEach(n => seen.add(n.textContent || "")); });
+    seen.add(el.textContent); seen.forEach(t => t && fn(t)); }).observe(el, { childList: true, characterData: true, characterDataOldValue: true, subtree: true }); }
+  let lastCons = 0, lastProp = 0;
+  watchText("status", t => { const m = t.match(/^Consolidated (\d+) fixture types/); if (m && Date.now() - lastCons > 3000) lastCons = Date.now(), post({ type: "consolidated", text: `consolidated a BOQ – ${m[1]} fixture types`, projectNo: null }); });
+  watchText("status2", t => { const m = t.match(/^Proposal ready: (\d+) lines/); if (m && Date.now() - lastProp > 3000) lastProp = Date.now(), setTimeout(() => post({ type: "proposal", text: `made a proposal – ${m[1]} lines` }), 300); });
   window.addEventListener("hg-saved", e => {
     const f = String(e.detail.filename || "");
     const what = /_Quotation_/i.test(f) ? "exporting quotation" : /_Proposal\.xlsx$/i.test(f) ? "exporting proposal Excel" : /_Proposal\.html$/i.test(f) ? "exporting client page" : /backup/i.test(f) ? "downloading backup" : "exporting " + f.replace(/\.[^.]+$/, "");
@@ -288,4 +292,5 @@
     try { const r = ok(await B.events({ limit: 30 })); (r.events || []).reverse().forEach(ev => { if (me && ev.actorId !== me.id && wants(ev.type)) addNote(ev); }); } catch (e) {}
     const h = (location.hash || "").slice(1); if (["activity", "settings", "admin"].includes(h)) showHg(h);
   })();
+  window.addEventListener("hashchange", () => { const h = (location.hash || "").slice(1); if (["activity", "settings", "admin"].includes(h) && h !== hgView) showHg(h); });
 })();

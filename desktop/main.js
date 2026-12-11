@@ -61,7 +61,7 @@ function createWindow() {
   win = new BrowserWindow({
     width: 1440, height: 920, minWidth: 980, minHeight: 640, show: false,
     title: "Hansagreen BOQ Analyzer", icon: path.join(__dirname, "build", "icon.ico"), backgroundColor: "#eef1f8",
-    webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: true }
+    webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: process.platform !== "linux"   /* Windows and macOS use the system spell checker; elsewhere Chromium would download dictionaries from Google */ }
   });
   win.once("ready-to-show", () => win.show());
   win.webContents.setWindowOpenHandler(({ url }) => {
@@ -94,9 +94,12 @@ async function start() {
 /* ---------------- notifications ---------------- */
 const TOAST_DEFAULT = { project_created: true, proposal: true, master_changed: true, joined_project: true, line_comment: true, project_saved: false, consolidated: false, exported: false, line_changed: false, line_lock: false, signin: false, signout: false };
 const wants = type => (type in prefs ? !!prefs[type] : !!TOAST_DEFAULT[type]);
+const TOAST_TITLE = { project_created: "New project", proposal: "Proposal made", master_changed: "Master data updated", joined_project: "Also editing your project", line_comment: "Comment on a line",
+  project_saved: "Project saved", consolidated: "BOQ consolidated", exported: "Exported", line_changed: "Line changed", line_lock: "Line locked", signin: "Signed in", signout: "Signed out" };
 function toast(ev) {
-  if (!Notification.isSupported() || !wants(ev.type)) return;
-  const n = new Notification({ title: ev.title || "Hansagreen BOQ Analyzer", body: ev.text || "", icon: path.join(__dirname, "build", "icon.png"), silent: false });
+  if (!Notification.isSupported() || !wants(ev.type) || ev.quiet) return;
+  const text = String(ev.text || ""), who = ev.actorName && !text.startsWith(ev.actorName) ? ev.actorName + " " : "";
+  const n = new Notification({ title: ev.title || TOAST_TITLE[ev.type] || "Hansagreen BOQ Analyzer", body: who + text, icon: path.join(__dirname, "build", "icon.png"), silent: false });
   n.on("click", () => { if (!win) return; if (win.isMinimized()) win.restore(); win.focus(); if (ev.projectNo) send("team", { type: "open-project", projectNo: ev.projectNo }); });
   n.show();
 }
