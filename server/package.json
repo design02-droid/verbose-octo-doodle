@@ -11,6 +11,7 @@
     "start": "node build/index.js",
     "dev": "tsx src/index.ts",
     "seed": "node scripts/seed.js",
+    "backup": "node scripts/backup.js",
     "service:install": "node scripts/install-service.cjs install",
     "service:uninstall": "node scripts/install-service.cjs uninstall",
     "test": "node --test test/*.test.mjs"
