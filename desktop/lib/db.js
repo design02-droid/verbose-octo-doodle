@@ -47,13 +47,16 @@ class Db {
     return m;
   }
   persist(col) {
-    this.dirty.add(col); clearTimeout(this.pt);
-    this.pt = setTimeout(() => {
-      for (const c of this.dirty) { const m = this.mirrors.get(c); if (!m) continue;
-        const tmp = this.cacheFile(c) + ".tmp";
-        fs.promises.writeFile(tmp, JSON.stringify({ full: m.full, docs: Object.fromEntries(m.docs) })).then(() => fs.promises.rename(tmp, this.cacheFile(c))).catch(() => {}); }
-      this.dirty.clear();
-    }, 1500);
+    this.dirty.add(col);
+    if (!this.pt) this.pt = setTimeout(() => this.flush(false), 1000);     // at most one write per second; never starved by new changes
+  }
+  flush(sync) {
+    clearTimeout(this.pt); this.pt = null;
+    for (const c of this.dirty) { const m = this.mirrors.get(c); if (!m) continue;
+      const file = this.cacheFile(c), tmp = file + ".tmp", body = JSON.stringify({ full: m.full, docs: Object.fromEntries(m.docs) });
+      if (sync) { try { fs.writeFileSync(tmp, body); fs.renameSync(tmp, file); } catch (e) {} }
+      else fs.promises.writeFile(tmp, body).then(() => fs.promises.rename(tmp, file)).catch(() => {}); }
+    this.dirty.clear();
   }
   put(col, id, d) {   // apply a doc to the mirror if not older than what we have
     const m = this.mirror(col), cur = m.docs.get(id);

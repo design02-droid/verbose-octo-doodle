@@ -6,7 +6,7 @@ const ROOT = path.resolve(__dirname, "..", ".."), SECRET = "test-secret-" + Date
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 async function startServer(dir, mockUrl, extra = {}) {
-  const port = 19000 + Math.floor(Math.random() * 900);
+  const port = extra.port || 19000 + Math.floor(Math.random() * 900);
   const cfg = { port, host: "127.0.0.1", tenantId: "", clientId: "", devAuthSecret: SECRET, masterEmails: ["manu@hansagreen.com"], dataDir: path.join(dir, "server"),
     anthropic: { apiKey: "test-key", baseUrl: mockUrl }, ...extra };
   fs.mkdirSync(cfg.dataDir, { recursive: true }); fs.writeFileSync(path.join(dir, "server.json"), JSON.stringify(cfg));

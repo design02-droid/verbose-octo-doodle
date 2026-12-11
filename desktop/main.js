@@ -78,7 +78,7 @@ const send = (ch, payload) => { if (win && !win.isDestroyed()) win.webContents.s
 /* ---------------- sign-in flow ---------------- */
 async function afterSignIn() {
   try { me = await server.get("/me"); } catch (e) { const u = auth.user(); me = { ...u, isMaster: false, offline: true }; }
-  try { const r = await db.getDoc(`data/users/${me.id}/prefs/notify`); prefs = (r.exists && r.data) || {}; } catch (e) { prefs = {}; }
+  try { const r = await db.getDoc(`data/users/${me.id}/notify`); prefs = (r.exists && r.data) || {}; } catch (e) { prefs = {}; }
   live.connect();
   try { await Promise.race([master.sync(), new Promise(r => setTimeout(r, 15000))]); } catch (e) { /* offline: last downloaded copy, else packaged copy */ }
   win.loadURL("app://hg/index.html");
@@ -143,7 +143,7 @@ function registerIpc() {
   ipcMain.handle("team:presence", wrap(async () => presence));
   ipcMain.handle("team:toast", wrap(async (e, ev) => toast(ev)));
   ipcMain.handle("team:prefs", wrap(async () => ({ prefs, defaults: TOAST_DEFAULT })));
-  ipcMain.handle("team:setPrefs", wrap(async (e, p) => { prefs = { ...p }; await db.set(`data/users/${me.id}/prefs/notify`, { ...prefs, updated: new Date().toISOString() }); return prefs; }));
+  ipcMain.handle("team:setPrefs", wrap(async (e, p) => { prefs = { ...p }; await db.set(`data/users/${me.id}/notify`, { ...prefs, updated: new Date().toISOString() }); return prefs; }));
   ipcMain.handle("team:status", wrap(async () => ({ online: live.connected })));
   ipcMain.handle("admin:overview", wrap(() => server.get("/admin/overview")));
   ipcMain.handle("admin:uploadMaster", wrap((e, file, bytes) => master.upload(file, bytes)));
@@ -174,4 +174,5 @@ app.whenReady().then(async () => {
   registerIpc();
   start();
 });
-app.on("window-all-closed", () => { try { live && live.close(); } catch (e) {} app.quit(); });
+app.on("before-quit", () => { try { db && db.flush(true); } catch (e) {} });
+app.on("window-all-closed", () => { try { live && live.close(); } catch (e) {} try { db && db.flush(true); } catch (e) {} app.quit(); });
